@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire sécurisé</title>
+</head>
+<body>
+    <h2>TP - Formulaire protégé contre CSRF</h2>
+
+    <form action="/submit" method="post">
+        <input type="text" name="message" placeholder="Votre message">
+
+        <!-- Jeton CSRF -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <br><br>
+        <input type="submit" value="Envoyer">
+    </form>
+</body>
+</html>
